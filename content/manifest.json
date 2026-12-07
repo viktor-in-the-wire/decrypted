@@ -1,0 +1,9 @@
+{
+  "files": [
+    "about.md",
+    "writeups/reflected-dom-xss-eval.md",
+    "writeups/reflected-xss-js-string-angle-brackets-encoded.md",
+    "writeups/stored-dom-xss.md",
+    "writeups/stored-xss-onclick-event.md"
+  ]
+}

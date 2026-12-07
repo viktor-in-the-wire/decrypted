@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<script src="./lightbox.js" defer></script>
+<script src="./toc.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>decrypted</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+--ground:#0a0a09;--ground-raised:#0f0f0e;--ground-sunken:#060605;
+--panel:#121211;--panel-raised:#171716;
+--bone:#eef2f8;--ink-bright:#e6e2dc;--ink:#b6bec9;--ink-muted:#85817a;
+--ink-dim:#5c5953;--ink-faint:#3b3935;--ink-ghost:#262522;
+--rule:#1c1b19;--rule-bright:#2b2a27;--rule-faint:#141412;
+--link:#8db3de;--code:#c9b8ec;--code-bg:#c9b8ec17;--stamp:#8ec9c1;
+--degraded:#f4870a;--dead:#dc2f3c;--red:#ff8a90;--red-bg:#dc2f3c2b;
+--cb-bg:#141413;--cb-ink:#d9d5ce;--cb-dim:#7d796f;--cb-rule:#262522;
+--grain-ink:#fff;--grain-opacity:.045;--plate-filter:none;--ghost-blend:screen;--scan-ink:rgba(0,0,0,.17);
+}
+:root[data-theme="lux"]{
+--ground:#e6e4de;--ground-raised:#ecebe6;--ground-sunken:#dedbd4;
+--panel:#e0ddd6;--panel-raised:#d8d4cc;
+--bone:#1b1a18;--ink-bright:#2a2926;--ink:#43413d;--ink-muted:#5c5953;
+--ink-dim:#78746d;--ink-faint:#9f9b93;--ink-ghost:#c2beb6;
+--rule:#d1cdc5;--rule-bright:#c2beb6;--rule-faint:#dbd8d1;
+--link:#2b5a8c;--code:#5b3d8f;--code-bg:#5b3d8f17;--stamp:#25665f;
+--degraded:#8e5f06;--dead:#a8283a;--red:#a8283a;--red-bg:#dc2f3c1f;
+--cb-bg:#1d1c1a;--cb-ink:#d9d5ce;--cb-dim:#7d796f;--cb-rule:#33322e;
+--grain-ink:#000;--grain-opacity:.025;--plate-filter:invert(1);--ghost-blend:multiply;--scan-ink:rgba(255,255,255,.17);
+}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--rule-bright) transparent;}
+html,body{margin:0;padding:0;background:var(--ground);}
+::-webkit-scrollbar{width:11px;height:11px;}
+::-webkit-scrollbar-track{background:var(--ground-sunken);border-left:1px solid var(--rule-faint);}
+::-webkit-scrollbar-thumb{background:var(--rule-bright);border:3px solid var(--ground-sunken);}
+::-webkit-scrollbar-thumb:hover{background:var(--ink-faint);}
+::-webkit-scrollbar-corner{background:var(--ground-sunken);}
+[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1);}
+[data-reveal="in"]{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}[data-reveal]{opacity:1;transform:none;transition:none;}}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+*{box-sizing:border-box;}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes flicker{0%,100%{opacity:var(--grain-opacity)}45%{opacity:calc(var(--grain-opacity) * 1.9)}70%{opacity:calc(var(--grain-opacity) * .55)}}
+@keyframes glitch{0%{transform:translateX(0);clip-path:inset(0 0 0 0)}20%{transform:translateX(-5px);clip-path:inset(22% 0 58% 0)}40%{transform:translateX(4px);clip-path:inset(62% 0 14% 0)}60%{transform:translateX(-3px);clip-path:inset(8% 0 76% 0)}80%{transform:translateX(2px);clip-path:inset(48% 0 34% 0)}100%{transform:translateX(0);clip-path:inset(0 0 0 0)}}
+body::before{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:var(--grain-opacity);animation:flicker 5.5s steps(3) infinite;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' fill='white'/></svg>");}
+::selection{color:var(--ground);background:var(--bone);}
+:focus-visible{outline:1px solid var(--ink-bright);outline-offset:4px;}
+a{color:var(--link);text-decoration:none;}
+a:hover{color:var(--ink-bright);}
+input{background:transparent;border:0;}
+input::placeholder{color:var(--ink-dim);}
+@media print{body::before{display:none;}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;overflow-x:clip;background:var(--ground);color:var(--ink);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+<span aria-hidden="true" style="position:fixed;left:3px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-ghost);pointer-events:none;z-index:5;">decrypted // viktor grozdev</span>
+<span aria-hidden="true" style="position:fixed;right:3px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-ghost);pointer-events:none;z-index:5;">{{ pageLabel }} // read only</span>
+
+<header style="width:min(1440px,100%);margin:0 auto;padding-inline:clamp(20px,4vw,72px);min-height:90px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px 30px;">
+<div style="display:flex;align-items:center;gap:14px;">
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ true }}">
+<a href="#" onClick="{{ goBack }}" aria-label="Go back" title="Back" style="display:flex;align-items:center;gap:7px;height:30px;padding:0 11px;border:1px solid var(--rule-bright);font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);" style-hover="color:var(--bone);border-color:var(--ink-dim);"><span style="font-size:13px;line-height:1;">&#8592;</span>Back</a>
+</sc-if>
+<a href="#" onClick="{{ goHome }}" title="Home" style="display:flex;align-items:baseline;gap:9px;font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;color:var(--bone);letter-spacing:-.015em;"><span style="font-family:'Geist Mono',monospace;font-style:normal;font-size:11px;color:var(--ink-faint);">~/</span>decrypted</a>
+</div>
+<nav aria-label="Primary" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;">
+<sc-for list="{{ nav }}" as="item" hint-placeholder-count="8">
+<a href="#" onClick="{{ item.go }}" style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.01em;color:{{ item.color }};">{{ item.label }}</a>
+</sc-for>
+<button type="button" role="switch" aria-checked="{{ isLux }}" aria-label="Toggle theme" title="{{ themeTitle }}" onClick="{{ toggleTheme }}" style="display:flex;align-items:center;gap:9px;height:30px;margin-left:6px;padding:0 11px;cursor:pointer;background:none;border:1px solid var(--rule-bright);font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);" style-hover="color:var(--bone);border-color:var(--ink-dim);">
+<span aria-hidden="true" style="display:block;width:11px;height:11px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(to right,currentColor 0 50%,transparent 50% 100%);transform:rotate({{ themeDialAngle }});"></span>
+{{ themeLabel }}
+</button>
+</nav>
+</header>
+<div style="width:min(1440px,100%);margin:0 auto;padding-inline:clamp(20px,4vw,72px);">
+<div style="border-top:1px solid var(--rule);border-bottom:1px solid var(--rule-faint);display:flex;flex-wrap:wrap;gap:6px 28px;padding:7px 0;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">
+<span>Node decrypted.sh</span><span>Uptime {{ uptime }}</span><span>Last sync {{ lastSync }}</span><span>{{ entryCount }} entries</span><span style="margin-left:auto;">{{ pageLabel }}</span>
+</div>
+</div>
+
+<main style="width:min(1440px,100%);margin:0 auto;padding-inline:clamp(20px,4vw,72px);">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Home">
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px 6%;padding:clamp(56px,7vw,100px) 34px 72px 0;overflow:hidden;">
+<div style="container-type:inline-size;display:flex;flex-direction:column;min-width:0;position:relative;z-index:3;">
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;color:var(--bone);font-size:min(40cqi,170px);line-height:.81;letter-spacing:-.055em;">
+<span style="display:block;">root()</span>
+<span style="display:block;margin-inline-start:.9em;">cause</span>
+</h1>
+<p style="margin:0;margin-top:auto;width:min(86cqi,420px);padding-top:clamp(28px,3.6vw,56px);font-size:20px;line-height:1.5;color:var(--ink);font-weight:300;">Writeups from labs and bug bounty attempts. Web, Active Directory, binaries, offensive AI.</p>
+<a href="#" onClick="{{ goWriteups }}" style="margin-top:28px;align-self:flex-start;font-family:'Geist Mono',monospace;font-size:13px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:6px;">Read the writeups</a>
+</div>
+<div style="align-self:start;min-width:0;position:relative;z-index:2;margin-left:clamp(-110px,-7vw,-16px);">
+<a href="#" onClick="{{ goWriteups }}" style="display:block;position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--ground-sunken);">
+<img src="plates/plate-1.png" alt="" style="display:block;width:100%;height:100%;object-fit:cover;filter:var(--plate-filter);" />
+<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--scan-ink) 0 1px,transparent 1px 4px);"></div>
+</a>
+<div style="display:flex;justify-content:space-between;gap:16px;padding-top:12px;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);">
+<span>Plate I / Interference</span><span>Look closer.</span>
+</div>
+</div>
+<span style="position:absolute;top:25%;right:0;writing-mode:vertical-rl;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">decrypted / viktor grozdev</span>
+</div>
+
+<div style="border-block:1px solid var(--rule);padding:20px 0;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);">
+<span>By viktor-in-the-wire</span>
+<span>Writeups, evidence, tools</span>
+<a href="#" onClick="{{ goAbout }}" style="color:var(--ink-dim);">About</a>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;padding:clamp(60px,8vw,110px) 0 22px;">
+<div>
+<div style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);">01 / Published work</div>
+<h2 style="margin:10px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,4.4vw,54px);line-height:1;letter-spacing:-.03em;color:var(--bone);">writeups</h2>
+</div>
+<a href="#" onClick="{{ goWriteups }}" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:5px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">Full index</a>
+</div>
+<div style="border-top:1px solid var(--rule);"></div>
+
+<sc-for list="{{ homeRows }}" as="row" hint-placeholder-count="3">
+<article style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px;padding:36px 0 32px;transition:transform .3s cubic-bezier(.2,.6,.2,1),border-color .3s ease;border-bottom:1px solid var(--rule);" style-hover="transform:translateX(10px);border-color:var(--ink-faint);">
+<div style="width:36px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--ink-faint);padding-top:4px;">{{ row.num }}</div>
+<div style="min-width:0;">
+<div style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;">
+<span style="color:var(--ink-bright);">{{ row.cat }}</span>
+<span style="flex:1;height:1px;background:var(--rule-bright);"></span>
+<span style="color:var(--ink-dim);">{{ row.date }}</span>
+</div>
+<h3 style="margin:14px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.06;letter-spacing:-.025em;color:var(--bone);text-wrap:pretty;"><a href="#" onClick="{{ row.go }}" style="color:inherit;transition:opacity .2s ease;" style-hover="opacity:.62;">{{ row.title }}</a></h3>
+<p style="margin:16px 0 0;max-width:490px;font-size:16px;line-height:1.55;font-weight:300;color:var(--ink);text-wrap:pretty;">{{ row.excerpt }}</p>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:26px;">
+<a href="#" onClick="{{ row.go }}" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:5px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">Read writeup</a>
+<span style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--ink-faint);text-align:right;line-height:1.7;">{{ row.note }}</span>
+</div>
+</div>
+</article>
+</sc-for>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 6%;padding:clamp(60px,8vw,110px) 0 clamp(60px,8vw,100px);">
+<div style="border-top:1px solid var(--rule);padding-top:26px;">
+<div style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);">02 / Labs</div>
+<h3 style="margin:14px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1;letter-spacing:-.03em;color:var(--bone);">labs</h3>
+<p style="margin:18px 0 0;max-width:420px;font-size:16px;line-height:1.55;font-weight:300;color:var(--ink);">Machines and tracks worked end to end. Including the ones still open.</p>
+<a href="#" onClick="{{ goLabs }}" style="display:inline-block;margin-top:22px;font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:5px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">Lab log</a>
+<a href="#" onClick="{{ goLabs }}" style="display:block;position:relative;margin-top:34px;max-width:300px;overflow:hidden;">
+<img src="plates/plate-5.png" alt="" style="display:block;width:100%;height:auto;filter:var(--plate-filter);" />
+<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--scan-ink) 0 1px,transparent 1px 4px);"></div>
+</a>
+<div style="display:flex;justify-content:space-between;gap:16px;padding-top:12px;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);"><span>Plate V / Circulation</span><span>Two passes.</span></div>
+</div>
+<div style="border-top:1px solid var(--rule);padding-top:26px;">
+<div style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);">03 / Projects</div>
+<h3 style="margin:14px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1;letter-spacing:-.03em;color:var(--bone);">projects</h3>
+<p style="margin:18px 0 0;max-width:420px;font-size:16px;line-height:1.55;font-weight:300;color:var(--ink);">Scripts written because a task was annoying twice. Condition and limitations listed.</p>
+<a href="#" onClick="{{ goProjects }}" style="display:inline-block;margin-top:22px;font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:5px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">What runs</a>
+<a href="#" onClick="{{ goProjects }}" style="display:block;position:relative;margin-top:34px;max-width:300px;overflow:hidden;">
+<img src="plates/plate-10.png" alt="" style="display:block;width:100%;height:auto;filter:var(--plate-filter);" />
+<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--scan-ink) 0 1px,transparent 1px 4px);"></div>
+</a>
+<div style="display:flex;justify-content:space-between;gap:16px;padding-top:12px;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);"><span>Plate X / Guard</span><span>Held position.</span></div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isWriteups }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Writeups">
+<div style="display:flex;align-items:center;gap:16px;padding-top:clamp(36px,5vw,64px);font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">
+<span style="color:var(--ink-muted);">01</span><span style="width:34px;height:1px;background:var(--rule-bright);"></span><span>Writeups</span>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 6%;padding:18px 0 0;align-items:start;">
+<div style="container-type:inline-size;min-width:0;">
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;color:var(--bone);font-size:min(32cqi,132px);line-height:.92;letter-spacing:-.055em;">report()</h1>
+<p style="margin:18px 0 0;max-width:480px;font-size:17px;line-height:1.55;color:var(--ink);text-wrap:pretty;">Technical notes, each kept with the evidence it came from.</p>
+<div style="margin-top:32px;max-width:560px;">
+<div style="display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border:1px solid var(--rule-bright);background:var(--ground-sunken);" style-focus-within="border-color:var(--ink-dim);">
+<span aria-hidden="true" style="font-family:'Geist Mono',monospace;font-size:14px;color:var(--ink-muted);">&gt;</span>
+<input type="text" value="{{ q }}" onInput="{{ onSearch }}" placeholder="search writeups" aria-label="search writeups" style="flex:1;min-width:0;font-family:'Geist Mono',monospace;font-size:14px;letter-spacing:.01em;color:var(--ink-bright);outline:none;" />
+<span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap;">{{ writeupCount }} hits</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;">
+<span style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-right:6px;">Filter</span>
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+<a href="#" onClick="{{ c.go }}" style="padding:5px 11px;border:1px solid {{ c.border }};background:{{ c.bg }};font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;color:{{ c.color }};">{{ c.label }}</a>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="min-width:0;max-width:min(46vw,420px);justify-self:end;position:relative;">
+<div style="position:relative;overflow:hidden;background:var(--ground-sunken);width:fit-content;">
+<img src="plates/plate-4.png" alt="" style="display:block;width:auto;max-width:100%;max-height:470px;height:auto;filter:var(--plate-filter);" />
+<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--scan-ink) 0 1px,transparent 1px 4px);"></div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:14px;padding-top:10px;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);"><span>Plate IV / Subject</span><span>Still looking.</span></div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:clamp(34px,5vw,56px);"><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Papers</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ writeupCount }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Categories</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ catCount }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Latest</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ lastSync }}</div>
+</div></div>
+<div style="border-top:1px solid var(--rule);"></div>
+<sc-for list="{{ rows }}" as="row" hint-placeholder-count="5">
+<article style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px;padding:36px 0 32px;transition:transform .3s cubic-bezier(.2,.6,.2,1),border-color .3s ease;border-bottom:1px solid var(--rule);" style-hover="transform:translateX(10px);border-color:var(--ink-faint);">
+<div style="width:36px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--ink-faint);padding-top:4px;">{{ row.num }}</div>
+<div style="min-width:0;">
+<div style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;">
+<span style="color:var(--ink-bright);">{{ row.cat }}</span>
+<span style="flex:1;height:1px;background:var(--rule-bright);"></span>
+<span style="color:var(--ink-dim);">{{ row.date }}</span>
+</div>
+<h3 style="margin:14px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.06;letter-spacing:-.025em;color:var(--bone);text-wrap:pretty;"><a href="#" onClick="{{ row.go }}" style="color:inherit;transition:opacity .2s ease;" style-hover="opacity:.62;">{{ row.title }}</a></h3>
+<p style="margin:16px 0 0;max-width:490px;font-size:16px;line-height:1.55;font-weight:300;color:var(--ink);text-wrap:pretty;">{{ row.excerpt }}</p>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:26px;">
+<a href="#" onClick="{{ row.go }}" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:5px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">Read writeup</a>
+<span style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--ink-faint);text-align:right;line-height:1.7;">{{ row.note }}</span>
+</div>
+</div>
+</article>
+</sc-for>
+<div style="padding:44px 0 90px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);">End of index — nothing after this</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isArticle }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Article">
+<div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:clamp(36px,5vw,64px);font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);">
+<a href="#" onClick="{{ goHome }}" style="color:var(--ink-dim);">Home</a><span>/</span>
+<a href="#" onClick="{{ doc.goIndex }}" style="color:var(--ink-dim);">{{ doc.section }}</a><span>/</span>
+<span style="color:var(--ink-muted);">{{ doc.category }}</span>
+</div>
+<div style="padding-top:clamp(36px,5vw,56px);font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);">{{ doc.category }} / Published {{ doc.date }}</div>
+<h1 style="margin:18px 0 0;max-width:1000px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1.04;letter-spacing:-.035em;color:var(--bone);text-wrap:pretty;">{{ doc.title }}</h1>
+<p style="margin:28px 0 0;max-width:743px;font-size:23px;line-height:1.5;font-weight:300;color:var(--ink);text-wrap:pretty;">{{ doc.summary }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px 28px;padding:30px 0 20px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);">
+<span>viktor-in-the-wire</span><span>{{ doc.edition }}</span><span>{{ doc.readingTime }}</span><span>{{ doc.scope }}</span>
+</div>
+<sc-if value="{{ doc.hasMeta }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:14px 32px;padding:16px 0;border-block:1px solid var(--rule);font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;">
+<span style="color:var(--ink-dim);">Severity <span style="color:var(--red);">{{ doc.severity }}</span></span>
+<span style="color:var(--ink-dim);">CVSS <span style="color:var(--ink-bright);">{{ doc.cvss }}</span></span>
+<span style="color:var(--ink-dim);">Program <span style="color:var(--ink-bright);">{{ doc.program }}</span></span>
+<span style="color:var(--ink-dim);">Status <span style="color:var(--stamp);">{{ doc.status }}</span></span>
+<span style="color:var(--ink-dim);">Checked {{ doc.checked }}</span>
+</div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:8px 28px;padding:12px 0;border-bottom:1px solid var(--rule);">
+<a href="{{ doc.source }}" download="" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:4px;min-height:24px;">Download Markdown</a>
+<a href="#" onClick="{{ doc.print }}" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:4px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">Print / save PDF</a>
+<a href="#" onClick="{{ doc.copyLink }}" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:4px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">{{ doc.copyLabel }}</a>
+<a href="#" onClick="{{ goArchive }}" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:4px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">Evidence</a>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:40px 6%;padding:48px 0 0;align-items:start;">
+<nav aria-label="Table of contents" style="min-width:0;align-self:start;position:sticky;top:36px;">
+<div style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);padding-bottom:14px;border-bottom:1px solid var(--rule);">In this paper</div>
+<sc-for list="{{ toc }}" as="t" hint-placeholder-count="6">
+<a href="{{ t.href }}" style="display:flex;gap:14px;padding:9px 0;font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);padding-left:{{ t.indent }};">
+<span style="color:var(--ink-faint);min-width:26px;">{{ t.n }}</span><span>{{ t.label }}</span>
+</a>
+</sc-for>
+</nav>
+
+<article style="min-width:0;max-width:740px;">
+<sc-if value="{{ doc.plate }}" hint-placeholder-val="">
+<figure style="margin:0 0 44px;max-width:415px;">
+<div style="position:relative;overflow:hidden;background:var(--ground-sunken);">
+{{ doc.plateEl }}
+<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--scan-ink) 0 1px,transparent 1px 4px);"></div>
+</div>
+<figcaption style="padding-top:12px;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);">{{ doc.plateCaption }}</figcaption>
+</figure>
+</sc-if>
+{{ body }}
+<div style="margin:60px 0 90px;padding-top:22px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);">
+<a href="#" onClick="{{ doc.goIndex }}" style="color:var(--ink-muted);">&#8592; Back to {{ doc.section }}</a>
+<a href="#" onClick="{{ goArchive }}" style="color:var(--ink-muted);">Evidence in the archive</a>
+</div>
+</article>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isLabs }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Labs" style="position:relative;">
+<div style="display:flex;align-items:center;gap:16px;padding-top:clamp(36px,5vw,64px);font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">
+<span style="color:var(--ink-muted);">02</span><span style="width:34px;height:1px;background:var(--rule-bright);"></span><span>Labs</span>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 6%;padding:18px 0 0;align-items:start;">
+<div style="container-type:inline-size;min-width:0;">
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;color:var(--bone);font-size:min(32cqi,132px);line-height:.92;letter-spacing:-.055em;">/lab</h1>
+<p style="margin:18px 0 0;max-width:480px;font-size:17px;line-height:1.55;color:var(--ink);text-wrap:pretty;">Machines and tracks worked end to end, including the ones still open.</p>
+
+</div>
+<div style="min-width:0;max-width:min(46vw,420px);justify-self:end;position:relative;">
+<div style="position:relative;overflow:hidden;background:var(--ground-sunken);width:fit-content;">
+<img src="plates/plate-5.png" alt="" style="display:block;width:auto;max-width:100%;max-height:470px;height:auto;filter:var(--plate-filter);" />
+<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--scan-ink) 0 1px,transparent 1px 4px);"></div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:14px;padding-top:10px;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);"><span>Plate V / Circulation</span><span>Two passes.</span></div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:clamp(34px,5vw,56px);"><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Tracks</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ labCount }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Open</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ labsOpen }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Updated</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ labsUpdated }}</div>
+</div></div>
+<div style="border-top:1px solid var(--rule);"></div>
+<sc-for list="{{ labs }}" as="row" hint-placeholder-count="5">
+<article style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px;padding:36px 0 32px;border-bottom:1px solid var(--rule);">
+<div style="width:36px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--ink-faint);padding-top:4px;">{{ row.num }}</div>
+<div style="min-width:0;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);">
+<span>{{ row.meta }}</span><span style="color:{{ row.statusColor }};">{{ row.status }}</span>
+</div>
+<h3 style="margin:14px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-.025em;color:var(--bone);text-wrap:pretty;"><a href="#" onClick="{{ row.go }}" style="color:inherit;transition:opacity .2s ease;" style-hover="opacity:.62;">{{ row.title }}</a></h3>
+<p style="margin:14px 0 0;max-width:560px;font-size:16px;line-height:1.55;font-weight:300;color:var(--ink);text-wrap:pretty;">{{ row.excerpt }}</p>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:22px;">
+<a href="#" onClick="{{ row.go }}" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:5px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">Open log</a>
+<span style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--ink-faint);text-align:right;">{{ row.note }}</span>
+</div>
+</div>
+</article>
+</sc-for>
+<div style="padding:40px 0 80px;"></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isProjects }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Projects">
+<div style="margin-inline:calc(50% - 50vw);width:100vw;border-bottom:1px solid var(--rule);overflow:hidden;">
+<img src="plates/plate-banner.png" alt="" style="display:block;width:100%;height:clamp(190px,21vw,290px);object-fit:cover;object-position:50% 38%;filter:var(--plate-filter);" />
+</div>
+<div style="display:flex;justify-content:flex-end;padding-top:10px;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);">Plate II / Horizon</div>
+<div style="display:flex;align-items:center;gap:16px;padding-top:clamp(36px,5vw,64px);font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">
+<span style="color:var(--ink-muted);">03</span><span style="width:34px;height:1px;background:var(--rule-bright);"></span><span>Projects</span>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:30px 6%;padding:18px 0 0;align-items:start;">
+<div style="container-type:inline-size;min-width:0;">
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;color:var(--bone);font-size:min(22cqi,132px);line-height:.92;letter-spacing:-.055em;">exec()</h1>
+<p style="margin:18px 0 0;max-width:480px;font-size:17px;line-height:1.55;color:var(--ink);text-wrap:pretty;">Scripts written because a task was annoying twice.</p>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:clamp(34px,5vw,56px);"><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Entries</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ projectCount }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Live</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ liveCount }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Degraded</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ degradedCount }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Dead</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ deadCount }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Checked</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ lastChecked }}</div>
+</div></div>
+<div style="border-top:1px solid var(--rule);"></div>
+<sc-for list="{{ projects }}" as="row" hint-placeholder-count="4">
+<article style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px;padding:36px 0 32px;border-bottom:1px solid var(--rule);">
+<div style="width:36px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--ink-faint);padding-top:4px;">{{ row.num }}</div>
+<div style="min-width:0;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;">
+<span style="color:var(--ink-muted);">{{ row.meta }}</span>
+<span style="color:{{ row.statusColor }};">{{ row.status }} — {{ row.checked }}</span>
+</div>
+<h3 style="margin:14px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-.02em;color:var(--bone);"><a href="#" onClick="{{ row.go }}" style="color:inherit;transition:opacity .2s ease;" style-hover="opacity:.62;">{{ row.title }}</a></h3>
+<p style="margin:14px 0 0;max-width:560px;font-size:16px;line-height:1.55;font-weight:300;color:var(--ink);text-wrap:pretty;">{{ row.excerpt }}</p>
+<p style="margin:14px 0 0;max-width:560px;font-size:15px;line-height:1.55;font-weight:300;font-style:italic;color:var(--ink-muted);text-wrap:pretty;">{{ row.limitation }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;">
+<a href="#" onClick="{{ row.go }}" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:5px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">Read notes</a>
+<span style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);align-self:flex-end;padding-bottom:6px;">{{ row.tags }}</span>
+</div>
+</div>
+</article>
+</sc-for>
+<div style="padding:40px 0 80px;"></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isBlog }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Blog" style="position:relative;">
+<div style="display:flex;align-items:center;gap:16px;padding-top:clamp(36px,5vw,64px);font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">
+<span style="color:var(--ink-muted);">04</span><span style="width:34px;height:1px;background:var(--rule-bright);"></span><span>Blog</span>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 6%;padding:18px 0 0;align-items:start;">
+<div style="container-type:inline-size;min-width:0;">
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;color:var(--bone);font-size:min(32cqi,132px);line-height:.92;letter-spacing:-.055em;">stdout</h1>
+<p style="margin:18px 0 0;max-width:480px;font-size:17px;line-height:1.55;color:var(--ink);text-wrap:pretty;">Shorter, first person. Progress, reading notes, complaints about tooling.</p>
+
+</div>
+<div style="min-width:0;max-width:min(46vw,420px);justify-self:end;position:relative;">
+<div style="position:relative;overflow:hidden;background:var(--ground-sunken);width:fit-content;">
+<img src="plates/plate-36.png" alt="" style="display:block;width:auto;max-width:100%;max-height:470px;height:auto;image-rendering:pixelated;filter:var(--plate-filter);" />
+<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--scan-ink) 0 1px,transparent 1px 4px);"></div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:14px;padding-top:10px;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);"><span>Plate VI / Signal</span><span>Low to the ground.</span></div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:clamp(34px,5vw,56px);"><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Notes</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ postCount }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Latest</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ postLatest }}</div>
+</div></div>
+<div style="border-top:1px solid var(--rule);"></div>
+<sc-for list="{{ posts }}" as="row" hint-placeholder-count="4">
+<article style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px;padding:34px 0 30px;border-bottom:1px solid var(--rule);">
+<div style="width:36px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--ink-faint);padding-top:4px;">{{ row.num }}</div>
+<div style="min-width:0;">
+<div style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;">
+<span style="color:var(--ink-bright);">{{ row.cat }}</span>
+<span style="flex:1;height:1px;background:var(--rule-bright);"></span>
+<span style="color:var(--ink-dim);">{{ row.date }}</span>
+</div>
+<h3 style="margin:12px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-.025em;color:var(--bone);text-wrap:pretty;"><a href="#" onClick="{{ row.go }}" style="color:inherit;transition:opacity .2s ease;" style-hover="opacity:.62;">{{ row.title }}</a></h3>
+<p style="margin:14px 0 0;max-width:490px;font-size:16px;line-height:1.55;font-weight:300;color:var(--ink);text-wrap:pretty;">{{ row.excerpt }}</p>
+<a href="#" onClick="{{ row.go }}" style="display:inline-block;margin-top:20px;font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:5px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">Read post</a>
+</div>
+</article>
+</sc-for>
+<div style="padding:40px 0 80px;"></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isArchive }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Archive">
+<div style="display:flex;align-items:center;gap:16px;padding-top:clamp(36px,5vw,64px);font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">
+<span style="color:var(--ink-muted);">05</span><span style="width:34px;height:1px;background:var(--rule-bright);"></span><span>Archive</span>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 6%;padding:18px 0 0;align-items:start;">
+<div style="container-type:inline-size;min-width:0;">
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;color:var(--bone);font-size:min(32cqi,132px);line-height:.92;letter-spacing:-.055em;">.dump</h1>
+<p style="margin:18px 0 0;max-width:480px;font-size:17px;line-height:1.55;color:var(--ink);text-wrap:pretty;">Captures, payloads, scripts and screenshots, under stable identifiers.</p>
+
+</div>
+<div style="min-width:0;max-width:min(46vw,420px);justify-self:end;position:relative;">
+<div style="position:relative;overflow:hidden;background:var(--ground-sunken);width:fit-content;">
+<img src="plates/plate-10.png" alt="" style="display:block;width:auto;max-width:100%;max-height:470px;height:auto;filter:var(--plate-filter);" />
+<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--scan-ink) 0 1px,transparent 1px 4px);"></div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:14px;padding-top:10px;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);"><span>Plate VII / Guard</span><span>Nothing discarded.</span></div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:clamp(34px,5vw,56px);"><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Collections</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ archiveCount }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Latest</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ archiveLatest }}</div>
+</div></div>
+<div style="border-top:1px solid var(--rule);"></div>
+<sc-for list="{{ archive }}" as="row" hint-placeholder-count="4">
+<article style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px;padding:34px 0 30px;border-bottom:1px solid var(--rule);">
+<div style="width:36px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--ink-faint);padding-top:4px;">{{ row.num }}</div>
+<div style="min-width:0;">
+<div style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;">
+<span style="color:var(--ink-bright);">{{ row.cat }}</span>
+<span style="flex:1;height:1px;background:var(--rule-bright);"></span>
+<span style="color:var(--ink-dim);">{{ row.date }}</span>
+</div>
+<h3 style="margin:12px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(24px,2.8vw,34px);line-height:1.1;letter-spacing:-.02em;color:var(--bone);text-wrap:pretty;"><a href="#" onClick="{{ row.go }}" style="color:inherit;transition:opacity .2s ease;" style-hover="opacity:.62;">{{ row.title }}</a></h3>
+<p style="margin:12px 0 0;max-width:560px;font-family:'Geist Mono',monospace;font-size:13px;line-height:1.7;color:var(--ink-muted);text-wrap:pretty;">{{ row.files }}</p>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:20px;">
+<a href="#" onClick="{{ row.go }}" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);border-bottom:1px solid var(--rule-bright);padding-bottom:5px;transition:color .2s ease,border-color .2s ease;" style-hover="color:var(--bone);border-color:var(--ink-dim);">Open collection</a>
+<a href="#" onClick="{{ row.go }}" style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);">Read the paper</a>
+</div>
+</div>
+</article>
+</sc-for>
+<div style="padding:40px 0 80px;"></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isTools }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Tools" style="position:relative;">
+<div style="display:flex;align-items:center;gap:16px;padding-top:clamp(36px,5vw,64px);font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">
+<span style="color:var(--ink-muted);">06</span><span style="width:34px;height:1px;background:var(--rule-bright);"></span><span>Tools</span>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 6%;padding:18px 0 0;align-items:start;">
+<div style="container-type:inline-size;min-width:0;">
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;color:var(--bone);font-size:min(32cqi,132px);line-height:.92;letter-spacing:-.055em;">which()</h1>
+<p style="margin:18px 0 0;max-width:480px;font-size:17px;line-height:1.55;color:var(--ink);text-wrap:pretty;">Tools I actually use, with the limitations left in.</p>
+<div style="margin-top:32px;max-width:560px;">
+<div style="display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border:1px solid var(--rule-bright);background:var(--ground-sunken);" style-focus-within="border-color:var(--ink-dim);">
+<span aria-hidden="true" style="font-family:'Geist Mono',monospace;font-size:14px;color:var(--ink-muted);">&gt;</span>
+<input type="text" value="{{ toolQ }}" onInput="{{ onToolSearch }}" placeholder="search tools" aria-label="search tools" style="flex:1;min-width:0;font-family:'Geist Mono',monospace;font-size:14px;letter-spacing:.01em;color:var(--ink-bright);outline:none;" />
+<span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap;">{{ toolShown }} hits</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;">
+<span style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-right:6px;">Filter</span>
+<sc-for list="{{ toolCats }}" as="c" hint-placeholder-count="5">
+<a href="#" onClick="{{ c.go }}" style="padding:5px 11px;border:1px solid {{ c.border }};background:{{ c.bg }};font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;color:{{ c.color }};">{{ c.label }}</a>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="min-width:0;max-width:min(46vw,420px);justify-self:end;position:relative;">
+<div style="position:relative;overflow:hidden;background:var(--ground-sunken);width:fit-content;">
+<img src="plates/plate-37.png" alt="" style="display:block;width:auto;max-width:100%;max-height:470px;height:auto;filter:var(--plate-filter);" />
+<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--scan-ink) 0 1px,transparent 1px 4px);"></div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:14px;padding-top:10px;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);"><span>Plate VIII / Bare hands</span><span>Before the tools.</span></div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:clamp(34px,5vw,56px);"><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Showing</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ toolShown }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Catalogued</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ toolTotal }}</div>
+</div><div style="flex:1 1 150px;min-width:0;border-left:1px solid var(--rule);padding:16px 0 14px 16px;">
+<div style="font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);">Checked</div>
+<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--bone);">{{ lastChecked }}</div>
+</div></div>
+<div style="border-top:1px solid var(--rule);"></div>
+<sc-for list="{{ tools }}" as="row" hint-placeholder-count="6">
+<article style="padding:30px 0 28px;border-bottom:1px solid var(--rule);">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;">
+<h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;color:var(--bone);"><a href="#" onClick="{{ row.go }}" style="color:inherit;transition:opacity .2s ease;" style-hover="opacity:.62;">{{ row.title }}</a></h3>
+<span style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:{{ row.statusColor }};">{{ row.status }} — {{ row.checked }}</span>
+</div>
+<div style="margin-top:10px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.02em;color:var(--ink-dim);text-transform:uppercase;">{{ row.io }}</div>
+<p style="margin:14px 0 0;max-width:620px;font-size:16px;line-height:1.55;font-weight:300;color:var(--ink);text-wrap:pretty;">{{ row.excerpt }}</p>
+<p style="margin:12px 0 0;max-width:620px;font-size:15px;line-height:1.55;font-weight:300;font-style:italic;color:var(--ink-muted);text-wrap:pretty;">{{ row.limitation }}</p>
+<div style="margin-top:16px;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);">{{ row.tags }}</div>
+</article>
+</sc-for>
+<div style="padding:40px 0 80px;"></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isAbout }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="About">
+<div style="padding-top:clamp(40px,6vw,76px);font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);">07 / About</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:48px 6%;padding:18px 0 clamp(50px,7vw,90px);">
+<div style="container-type:inline-size;min-width:0;">
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;color:var(--bone);font-size:min(32cqi,140px);line-height:.9;letter-spacing:-.055em;">whoami</h1>
+<p style="margin:18px 0 0;max-width:470px;font-size:20px;line-height:1.5;font-weight:300;color:var(--ink);">Viktor Grozdev. Offensive security: Web, exploitation, Offensive AI.</p>
+</div>
+<div style="align-self:start;min-width:0;">
+<div style="position:relative;overflow:hidden;background:var(--ground-sunken);width:fit-content;">
+<img src="plates/plate-30.png" alt="" style="display:block;width:100%;height:auto;filter:var(--plate-filter);" />
+<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--scan-ink) 0 1px,transparent 1px 4px);"></div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:16px;padding-top:12px;font-family:'Geist Mono',monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);">
+<span>Plate III / Descent</span><span>Carried.</span>
+</div>
+</div>
+</div>
+<div style="border-top:1px solid var(--rule);"></div>
+<sc-for list="{{ aboutBlocks }}" as="b" hint-placeholder-count="3">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 6%;padding:50px 0 46px;border-bottom:1px solid var(--rule);">
+<h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1;letter-spacing:-.03em;color:var(--bone);">{{ b.title }}</h2>
+<div style="min-width:0;max-width:520px;">
+<p style="margin:0;font-size:17px;line-height:1.65;font-weight:300;color:var(--ink);text-wrap:pretty;">{{ b.p1 }}</p>
+<p style="margin:18px 0 0;font-size:17px;line-height:1.65;font-weight:300;color:var(--ink);text-wrap:pretty;">{{ b.p2 }}</p>
+</div>
+</div>
+</sc-for>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 6%;padding:50px 0 80px;">
+<h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1;letter-spacing:-.03em;color:var(--bone);">get in touch</h2>
+<div style="min-width:0;max-width:520px;">
+<p style="margin:0 0 20px;font-size:17px;line-height:1.65;font-weight:300;color:var(--ink);">Corrections welcome. Fastest way to teach me something.</p>
+<div style="display:flex;flex-direction:column;">
+<a href="https://github.com/viktor-in-the-wire" style="border-top:1px solid var(--rule);padding:14px 0;font-family:'Geist Mono',monospace;font-size:13px;color:var(--ink-muted);min-height:36px;">GitHub — viktor-in-the-wire</a>
+<a href="https://www.linkedin.com/in/viktor-grozdev-028759286/" style="border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0;font-family:'Geist Mono',monospace;font-size:13px;color:var(--ink-muted);min-height:36px;">LinkedIn — Viktor Grozdev</a>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+</main>
+
+<footer style="position:relative;border-top:1px solid var(--rule);overflow:hidden;">
+<img src="plates/plate-31.png" alt="" aria-hidden="true" style="position:absolute;top:-6%;right:2%;width:clamp(260px,30vw,480px);opacity:.13;mix-blend-mode:var(--ghost-blend);pointer-events:none;filter:var(--plate-filter);" />
+<div style="position:relative;z-index:1;width:min(1440px,100%);margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,4vw,72px) 0;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:40px 6%;">
+<div>
+<div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(40px,5vw,62px);line-height:1;letter-spacing:-.04em;color:var(--bone);">decrypted.</div>
+<p style="margin:20px 0 0;font-family:'Geist Mono',monospace;font-size:11px;line-height:1.7;color:var(--ink-muted);max-width:320px;">Security research and notes.<br />Viktor Grozdev.</p>
+</div>
+<div>
+<div style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);padding-bottom:18px;">Correspondence</div>
+<div style="display:flex;flex-direction:column;gap:12px;font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);">
+<span>Bug bounty, labs, offensive AI</span>
+</div>
+</div>
+<div>
+<div style="font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);padding-bottom:18px;">Elsewhere</div>
+<div style="display:flex;flex-direction:column;gap:12px;">
+<a href="https://github.com/viktor-in-the-wire" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);">GitHub</a>
+<a href="https://www.linkedin.com/in/viktor-grozdev-028759286/" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);">LinkedIn</a>
+<a href="#" onClick="{{ goBlog }}" style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--ink-muted);">RSS</a>
+</div>
+</div>
+</div>
+<div style="margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule);padding:20px 0 40px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);">
+<span>© decrypted / 2026</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = {
+    route: { page: 'home', slug: '' }, depth: 0, theme: 'negative',
+    q: '', cat: 'All', toolQ: '', toolCat: 'All',
+    items: [], about: [], loaded: false, loadError: '', copied: false
+  };
+
+  // ---------- lifecycle ----------
+  componentDidMount() {
+    this._start = Date.now();
+    this._t = setInterval(() => this.forceUpdate(), 1000);
+
+    let t = 'negative';
+    try { t = localStorage.getItem('dcr-theme') || 'negative'; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', t);
+
+    this._onHash = () => {
+      this.setState(s => ({ route: this.parseHash(), depth: s.depth + 1 }));
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', this._onHash);
+    this.setState({ theme: t, route: this.parseHash() });
+    this.loadContent();
+    setTimeout(() => this.wireReveal(), 60);
+    this._revealTick = setInterval(() => this.wireReveal(), 900);
+  }
+
+  componentDidUpdate() { this.scheduleReveal(); }
+
+  scheduleReveal() {
+    if (this._revealQueued) return;
+    this._revealQueued = true;
+    requestAnimationFrame(() => {
+      this._revealQueued = false;
+      this.wireReveal();
+    });
+  }
+
+  // Reveal-on-scroll for content blocks (text only — plates are left alone).
+  wireReveal() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!this._io) {
+      this._io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          e.target.setAttribute('data-reveal', 'in');
+          this._io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    }
+    const sel = 'section > article, article > h2, article > h3, article > p, article > ul, article > blockquote, article > div, section > div > div > div';
+    document.querySelectorAll(sel).forEach(el => {
+      if (el.hasAttribute('data-reveal')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92) { el.setAttribute('data-reveal', 'in'); return; }
+      el.setAttribute('data-reveal', '');
+      this._io.observe(el);
+    });
+  }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    clearInterval(this._revealTick);
+    clearInterval(this._t);
+    window.removeEventListener('hashchange', this._onHash);
+  }
+
+  // ---------- content ----------
+  async loadContent() {
+    try {
+      const md = await import('./content/md.js');
+      this._md = md;
+      const res = await fetch('content/manifest.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('manifest ' + res.status);
+      const list = (await res.json()).files || [];
+      const items = [];
+      let about = [];
+      await Promise.all(list.map(async path => {
+        try {
+          const r = await fetch('content/' + path, { cache: 'no-cache' });
+          if (!r.ok) return;
+          const { data, body } = md.parseFrontMatter(await r.text());
+          const slug = path.split('/').pop().replace(/\.md$/, '');
+          if (data.type === 'about') { about = this.aboutBlocks(body); return; }
+          items.push(Object.assign({ slug, path, body }, data));
+        } catch (e) {}
+      }));
+      items.sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')));
+      this.setState({ items, about, loaded: true }, () => this.scheduleReveal());
+    } catch (e) {
+      this.setState({ loaded: true, loadError: String(e.message || e) });
+    }
+  }
+
+  aboutBlocks(body) {
+    const out = [];
+    String(body).split(/\n(?=## )/).forEach(chunk => {
+      const lines = chunk.split('\n');
+      const title = (lines.shift() || '').replace(/^##\s*/, '').trim();
+      const paras = lines.join('\n').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      if (title) out.push({ title, p1: paras[0] || '', p2: paras[1] || '' });
+    });
+    return out;
+  }
+
+  of(type) { return this.state.items.filter(i => i.type === type); }
+  bySlug(slug) { return this.state.items.find(i => i.slug === slug); }
+
+  // ---------- routing ----------
+  parseHash() {
+    const raw = (location.hash || '').replace(/^#\/?/, '');
+    const [page, slug] = raw.split('/');
+    const known = ['home', 'writeups', 'labs', 'projects', 'blog', 'archive', 'tools', 'about', 'entry'];
+    if (!page) return { page: 'home', slug: '' };
+    return { page: known.indexOf(page) === -1 ? 'home' : page, slug: slug || '' };
+  }
+
+  nav(page, slug) {
+    return (e) => {
+      if (e) e.preventDefault();
+      const next = '#/' + page + (slug ? '/' + slug : '');
+      if (location.hash === next) return;
+      location.hash = next;
+    };
+  }
+
+  back(e) {
+    if (e) e.preventDefault();
+    if (this.state.depth > 1 && history.length > 1) history.back();
+    else location.hash = '#/home';
+  }
+
+  // ---------- helpers ----------
+  statusColor(s) {
+    const k = String(s || '').toLowerCase();
+    if (k === 'degraded' || k === 'in progress') return 'var(--degraded)';
+    if (k === 'dead') return 'var(--dead)';
+    if (k === 'planned') return 'var(--ink-faint)';
+    return 'var(--ink-bright)';
+  }
+
+  pad(n) { return String(n).padStart(2, '0'); }
+
+  sectionOf(type) {
+    return ({ writeup: 'writeups', lab: 'labs', project: 'projects',
+      post: 'blog', archive: 'archive', tool: 'tools' })[type] || 'writeups';
+  }
+
+  // ---------- render inputs ----------
+  renderVals() {
+    const s = this.state;
+    const page = s.route.page;
+
+    const pages = [['Writeups', 'writeups'], ['Labs', 'labs'], ['Projects', 'projects'],
+      ['Blog', 'blog'], ['Archive', 'archive'], ['Tools', 'tools'], ['About', 'about']];
+    const entry = page === 'entry' ? this.bySlug(s.route.slug) : null;
+    const activeKey = entry ? this.sectionOf(entry.type) : page;
+    const navItems = [{ label: 'Home', go: this.nav('home'),
+      color: page === 'home' ? 'var(--ink-bright)' : 'var(--ink-dim)' }]
+      .concat(pages.map(([label, key]) => ({
+        label, go: this.nav(key),
+        color: activeKey === key ? 'var(--ink-bright)' : 'var(--ink-dim)'
+      })));
+
+    const writeups = this.of('writeup');
+    const posts = this.of('post');
+    const labs = this.of('lab');
+    const projects = this.of('project');
+    const archive = this.of('archive');
+    const tools = this.of('tool');
+
+    const row = (it, i) => ({
+      num: this.pad(i + 1), cat: it.category || it.platform || it.collection || 'Note',
+      date: it.date || '', title: it.title || it.slug, excerpt: it.summary || '',
+      note: it.evidence || it.progress || '', files: it.files || '',
+      meta: [it.meta || it.platform || '', it.platform ? it.date : ''].filter(Boolean).join(' / '),
+      limitation: it.limitation || '', status: it.status || '', checked: it.checked || '',
+      tags: it.tags || '', io: it.io || '', statusColor: this.statusColor(it.status),
+      go: this.nav('entry', it.slug)
+    });
+
+    const q = s.q.trim().toLowerCase();
+    const filtered = writeups.filter(w =>
+      (s.cat === 'All' || w.category === s.cat) &&
+      (!q || (w.title + ' ' + (w.summary || '') + ' ' + (w.category || '')).toLowerCase().includes(q)));
+    const catNames = ['All'].concat(Array.from(new Set(writeups.map(w => w.category).filter(Boolean))));
+    const cats = catNames.map(label => ({
+      label, go: e => { e.preventDefault(); this.setState({ cat: label }); },
+      color: s.cat === label ? 'var(--ground)' : 'var(--ink-muted)',
+      bg: s.cat === label ? 'var(--ink-bright)' : 'transparent',
+      border: s.cat === label ? 'var(--ink-bright)' : 'var(--rule-bright)'
+    }));
+
+    const tq = s.toolQ.trim().toLowerCase();
+    const toolsFiltered = tools.filter(t =>
+      (s.toolCat === 'All' || t.category === s.toolCat) &&
+      (!tq || (t.title + ' ' + (t.summary || '') + ' ' + (t.io || '')).toLowerCase().includes(tq)));
+    const toolCatNames = ['All'].concat(Array.from(new Set(tools.map(t => t.category).filter(Boolean))));
+    const toolCats = toolCatNames.map(label => ({
+      label, go: e => { e.preventDefault(); this.setState({ toolCat: label }); },
+      color: s.toolCat === label ? 'var(--ground)' : 'var(--ink-muted)',
+      bg: s.toolCat === label ? 'var(--ink-bright)' : 'transparent',
+      border: s.toolCat === label ? 'var(--ink-bright)' : 'var(--rule-bright)'
+    }));
+
+    let body = null, toc = [], doc = {};
+    if (entry && this._md) {
+      const r = this._md.renderMarkdown(React, entry.body || '');
+      body = r.el;
+      toc = r.toc.map(t => Object.assign({ href: '#' + t.id }, t));
+      const section = this.sectionOf(entry.type);
+      doc = {
+        title: entry.title || entry.slug, summary: entry.summary || '',
+        category: entry.category || entry.platform || entry.collection || 'Note',
+        date: entry.date || '', edition: entry.edition || section,
+        readingTime: entry.readingTime || '', scope: entry.scope || '',
+        severity: entry.severity || '', cvss: entry.cvss || '',
+        program: entry.program || '', status: entry.status || '',
+        checked: entry.checked || '', hasMeta: !!entry.severity,
+        plate: entry.plate || '', plateCaption: entry.plateCaption || '',
+        plateEl: entry.plate ? React.createElement('img', {
+          src: entry.plate, alt: '',
+          style: { display: 'block', width: '100%', height: 'auto', filter: 'var(--plate-filter)' }
+        }) : null,
+        section, source: 'content/' + entry.path,
+        goIndex: this.nav(section),
+        print: e => { e.preventDefault(); window.print(); },
+        copyLabel: s.copied ? 'Link copied' : 'Copy link',
+        copyLink: e => {
+          e.preventDefault();
+          const url = location.origin + location.pathname + '#/entry/' + entry.slug;
+          try { navigator.clipboard.writeText(url); } catch (err) {}
+          this.setState({ copied: true });
+          setTimeout(() => this.setState({ copied: false }), 1800);
+        }
+      };
+    }
+
+    const counts = ['Live', 'Degraded', 'Dead'].map(k =>
+      projects.filter(p => String(p.status).toLowerCase() === k.toLowerCase()).length);
+
+    return {
+      nav: navItems,
+      isHome: page === 'home', isWriteups: page === 'writeups', isArticle: page === 'entry' && !!entry,
+      isLabs: page === 'labs', isProjects: page === 'projects', isBlog: page === 'blog',
+      isArchive: page === 'archive', isTools: page === 'tools', isAbout: page === 'about',
+      goHome: this.nav('home'), goWriteups: this.nav('writeups'), goLabs: this.nav('labs'),
+      goProjects: this.nav('projects'), goBlog: this.nav('blog'), goArchive: this.nav('archive'),
+      goAbout: this.nav('about'),
+      canBack: page !== 'home', goBack: e => this.back(e),
+      uptime: (() => {
+        const t = Math.floor((Date.now() - (this._start || Date.now())) / 1000);
+        const p = n => String(n).padStart(2, '0');
+        return p(Math.floor(t / 3600)) + ':' + p(Math.floor(t / 60) % 60) + ':' + p(t % 60);
+      })(),
+      lastSync: (s.items[0] && s.items[0].date) || '—',
+      entryCount: this.pad(s.items.length),
+      pageLabel: entry ? 'report() / ' + entry.slug
+        : ({ home: 'root() cause', writeups: 'report()', labs: '/lab', projects: 'exec()',
+          blog: 'stdout', archive: '.dump', tools: 'which()', about: 'whoami' })[page] || page,
+      isLux: s.theme === 'lux',
+      themeLabel: s.theme === 'lux' ? 'Lux' : 'Negative',
+      themeTitle: s.theme === 'lux' ? 'Switch to Negative (dark)' : 'Switch to Lux (light)',
+      themeDialAngle: s.theme === 'lux' ? '180deg' : '0deg',
+      toggleTheme: () => this.setTheme(s.theme === 'lux' ? 'negative' : 'lux'),
+      homeRows: writeups.slice(0, 3).map(row),
+      rows: filtered.map(row),
+      writeupCount: this.pad(filtered.length),
+      labCount: this.pad(labs.length), projectCount: this.pad(projects.length),
+      archiveCount: this.pad(archive.length), postCount: this.pad(posts.length),
+      catCount: this.pad(catNames.length - 1),
+      labsOpen: this.pad(labs.filter(l => String(l.status).toLowerCase() !== 'complete').length),
+      postLatest: (posts[0] && posts[0].date) || '—',
+      archiveLatest: (archive[0] && archive[0].date) || '—',
+      liveCount: this.pad(counts[0]), degradedCount: this.pad(counts[1]), deadCount: this.pad(counts[2]),
+      lastChecked: (projects[0] && projects[0].checked) || '—',
+      labsUpdated: (labs[0] && labs[0].date) || '—',
+      q: s.q, onSearch: e => this.setState({ q: e.target.value }), cats,
+      labs: labs.map(row), projects: projects.map(row), posts: posts.map(row),
+      archive: archive.map(row), tools: toolsFiltered.map(row),
+      toolCats, toolQ: s.toolQ, onToolSearch: e => this.setState({ toolQ: e.target.value }),
+      toolShown: this.pad(toolsFiltered.length), toolTotal: this.pad(tools.length),
+      toc, body, doc,
+      aboutBlocks: s.about.length ? s.about : []
+    };
+  }
+
+  setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('dcr-theme', t); } catch (e) {}
+    this.setState({ theme: t });
+  }
+}
+</script>
+</body>
+</html>
