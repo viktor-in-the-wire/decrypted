@@ -6,6 +6,7 @@
 <script src="./support.js"></script>
 <script src="./lightbox.js" defer></script>
 <script src="./toc.js" defer></script>
+<script src="./music.js"></script>
 </head>
 <body>
 <x-dc>
@@ -65,6 +66,10 @@ a:hover{color:var(--ink-bright);}
 input{background:transparent;border:0;}
 input::placeholder{color:var(--ink-dim);}
 @media print{body::before{display:none;}}
+@media (max-width:700px){
+nav[aria-label="Table of contents"]{position:static !important;}
+span[aria-hidden="true"][style*="position:fixed"]{display:none !important;}
+}
 </style>
 </helmet>
 
@@ -87,6 +92,12 @@ input::placeholder{color:var(--ink-dim);}
 <span aria-hidden="true" style="display:block;width:11px;height:11px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(to right,currentColor 0 50%,transparent 50% 100%);transform:rotate({{ themeDialAngle }});"></span>
 {{ themeLabel }}
 </button>
+<div role="group" aria-label="Music" title="{{ musicTitle }}" style="display:flex;align-items:center;gap:4px;">
+<button type="button" aria-label="Previous track" title="Previous" onClick="{{ musicPrev }}" style="width:30px;height:30px;padding:0;cursor:pointer;background:none;border:1px solid var(--rule-bright);font-family:'Geist Mono',monospace;font-size:11px;color:var(--ink-muted);" style-hover="color:var(--bone);border-color:var(--ink-dim);">&#9198;&#xFE0E;</button>
+<button type="button" aria-label="Play or pause" title="{{ musicPlayTitle }}" onClick="{{ musicToggle }}" style="width:30px;height:30px;padding:0;cursor:pointer;background:none;border:1px solid var(--rule-bright);font-family:'Geist Mono',monospace;font-size:11px;color:var(--ink-muted);" style-hover="color:var(--bone);border-color:var(--ink-dim);">{{ musicPlayIcon }}</button>
+<button type="button" aria-label="Next track" title="Next" onClick="{{ musicNext }}" style="width:30px;height:30px;padding:0;cursor:pointer;background:none;border:1px solid var(--rule-bright);font-family:'Geist Mono',monospace;font-size:11px;color:var(--ink-muted);" style-hover="color:var(--bone);border-color:var(--ink-dim);">&#9197;&#xFE0E;</button>
+<button type="button" aria-label="Mute or unmute" title="{{ musicMuteTitle }}" onClick="{{ musicMute }}" style="width:30px;height:30px;padding:0;cursor:pointer;background:none;border:1px solid var(--rule-bright);font-family:'Geist Mono',monospace;font-size:11px;color:var(--ink-muted);" style-hover="color:var(--bone);border-color:var(--ink-dim);">{{ musicMuteIcon }}</button>
+</div>
 </nav>
 </header>
 <div style="width:min(1440px,100%);margin:0 auto;padding-inline:clamp(20px,4vw,72px);">
@@ -901,6 +912,15 @@ class Component extends DCLogic {
       themeTitle: s.theme === 'lux' ? 'Switch to Negative (dark)' : 'Switch to Lux (light)',
       themeDialAngle: s.theme === 'lux' ? '180deg' : '0deg',
       toggleTheme: () => this.setTheme(s.theme === 'lux' ? 'negative' : 'lux'),
+      musicPrev: () => { window.dcrMusic && window.dcrMusic.prev(); this.forceUpdate(); },
+      musicNext: () => { window.dcrMusic && window.dcrMusic.next(); this.forceUpdate(); },
+      musicToggle: () => { window.dcrMusic && window.dcrMusic.toggle(); this.forceUpdate(); },
+      musicMute: () => { window.dcrMusic && window.dcrMusic.mute(); this.forceUpdate(); },
+      musicPlayIcon: window.dcrMusic && window.dcrMusic.playing() ? '⏸︎' : '▶︎',
+      musicPlayTitle: window.dcrMusic && window.dcrMusic.playing() ? 'Pause' : 'Play',
+      musicMuteIcon: window.dcrMusic && window.dcrMusic.muted() ? '\u{1F507}︎' : '\u{1F50A}︎',
+      musicMuteTitle: window.dcrMusic && window.dcrMusic.muted() ? 'Unmute' : 'Mute',
+      musicTitle: window.dcrMusic ? 'Now: ' + window.dcrMusic.title() : 'Music',
       homeRows: writeups.slice(0, 3).map(row),
       rows: filtered.map(row),
       writeupCount: this.pad(filtered.length),
