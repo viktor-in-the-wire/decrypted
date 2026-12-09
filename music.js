@@ -1,6 +1,5 @@
-// Background music. Browsers block autoplay with sound, so playback starts on the
-// first click or tap anywhere on the page. The buttons live in index.html (next to
-// the theme switch) and call into window.dcrMusic.
+// Background music. Paused by default: nothing plays until the visitor presses play.
+// The buttons live in index.html (next to the theme switch) and call into window.dcrMusic.
 (function () {
   var tracks = [
     { file: 'music/9.mp3', title: '9 - Dean Blunt' },
@@ -10,7 +9,6 @@
     { file: 'music/fake-loathe.mp3', title: 'Fake Loathe - Blue Iverson' }
   ];
   var i = 0;
-  var wanted = true; // user has not paused
   var audio = new Audio();
   audio.preload = 'none';
   audio.volume = 0.5;
@@ -21,21 +19,14 @@
     audio.src = tracks[i].file;
   }
   function play() {
-    wanted = true;
     if (!audio.src) load(i);
     var p = audio.play();
     if (p && p.catch) p.catch(function () {});
   }
-  function pause() { wanted = false; audio.pause(); }
+  function pause() { audio.pause(); }
 
   audio.addEventListener('ended', function () { load(i + 1); play(); });
 
-  // First interaction starts the music (unless the user pressed pause first).
-  function first() {
-    document.removeEventListener('pointerdown', first, true);
-    if (wanted && audio.paused) play();
-  }
-  document.addEventListener('pointerdown', first, true);
 
   window.dcrMusic = {
     toggle: function () { audio.paused ? play() : pause(); },
