@@ -4,6 +4,23 @@
     "writeups/reflected-dom-xss-eval.md",
     "writeups/reflected-xss-js-string-angle-brackets-encoded.md",
     "writeups/stored-dom-xss.md",
-    "writeups/stored-xss-onclick-event.md"
+    "writeups/stored-xss-onclick-event.md",
+    "writeups/reflected-xss-event-handlers-href-blocked.md",
+    "labs/portswigger-xss-track.md",
+    "projects/ai-bug-bounty-hunter.md",
+    "projects/xss-tooling.md",
+    "projects/burp-mcp-setup.md",
+    "tools/dalfox.md",
+    "tools/nuclei.md",
+    "tools/katana.md",
+    "tools/httpx-toolkit.md",
+    "tools/url-pipeline.md",
+    "tools/burp-suite.md",
+    "blog/defender-flagged-my-ssh-commands.md",
+    "blog/write-short-i-only-read-the-payload.md",
+    "blog/small-mistakes-on-the-vm.md",
+    "blog/vetting-ai-skills-before-installing.md",
+    "archive/xss-filter-notes.md",
+    "archive/toolbox-build-record.md"
   ]
 }
